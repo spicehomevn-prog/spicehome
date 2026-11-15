@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { REVIEWS, type Review } from '@/lib/data/reviews'
 import { useLang } from '@/context/LanguageContext'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 
 type TestimonialsProps = {
   bgImage?: string
@@ -145,19 +146,17 @@ export default function Testimonials({
         @media (min-width: 700px)  { .sh-wall { column-count: 2; } }
         @media (min-width: 1040px) { .sh-wall { column-count: 3; } }
         .sh-wall > * { margin-bottom: var(--space-6); break-inside: avoid; }
-        .sh-review { transition: box-shadow var(--duration-medium, .3s) var(--ease-out, ease-out); }
-        .sh-review:hover { box-shadow: var(--shadow-hover); }
+        .sh-review { transition: box-shadow .4s ease, transform .4s cubic-bezier(.22,1,.36,1); }
+        @media (hover: hover) { .sh-review:hover { box-shadow: var(--shadow-hover); transform: translate3d(0,-4px,0); } }
       ` }} />
 
       {/* Header band over the common-area photo */}
       <div style={{ position: 'relative', overflow: 'hidden', minHeight: 380, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Image src={bgImage} alt="" fill className="object-cover" />
+        <Image src={bgImage} alt="" fill sizes="100vw" className="object-cover" />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(26,26,24,0.55), rgba(26,26,24,0.78))' }} />
         <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: 720, padding: 'var(--space-16) var(--gutter)' }}>
           <p style={{ ...labelStyle, color: 'var(--accent)', margin: '0 0 var(--space-4)' }}>{resolvedEyebrow}</p>
-          <h2 style={{ fontFamily: 'var(--font-display)', margin: 0, lineHeight: 1.15, color: '#fff', fontSize: 'clamp(1.875rem, 4vw, 2.75rem)' }}>
-            {resolvedHeading}
-          </h2>
+          <AnimatedHeading as="h2" text={resolvedHeading} style={{ fontFamily: 'var(--font-display)', margin: 0, lineHeight: 1.15, color: '#fff', fontSize: 'clamp(1.875rem, 4vw, 2.75rem)' }} />
         </div>
       </div>
 

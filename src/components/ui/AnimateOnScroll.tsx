@@ -7,19 +7,22 @@ interface Props {
   className?: string
   delay?: number
   fade?: boolean
+  /** Where the block comes from. Default: slides up. */
+  direction?: 'up' | 'left' | 'right' | 'scale'
 }
 
-export function AnimateOnScroll({ children, className = '', delay = 0, fade = false }: Props) {
+export function AnimateOnScroll({ children, className = '', delay = 0, fade = false, direction = 'up' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
+    let timer: ReturnType<typeof setTimeout> | undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => el.classList.add('in-view'), delay)
+          timer = setTimeout(() => el.classList.add('in-view'), delay)
           observer.unobserve(el)
         }
       },
@@ -27,11 +30,18 @@ export function AnimateOnScroll({ children, className = '', delay = 0, fade = fa
     )
 
     observer.observe(el)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (timer) clearTimeout(timer)
+    }
   }, [delay])
 
   return (
-    <div ref={ref} className={`${fade ? 'animate-fade' : 'animate-on-scroll'} ${className}`}>
+    <div
+      ref={ref}
+      data-dir={direction}
+      className={`${fade ? 'animate-fade' : 'animate-on-scroll'} ${className}`}
+    >
       {children}
     </div>
   )

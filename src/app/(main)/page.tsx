@@ -7,6 +7,7 @@ import { Hero } from '@/components/sections/Hero'
 import { RoomCard } from '@/components/sections/RoomCard'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 import { featuredRooms } from '@/lib/data/rooms'
 import { useLang } from '@/context/LanguageContext'
 import Testimonials from '@/components/sections/Testimonials'
@@ -48,11 +49,7 @@ export default function HomePage() {
           <SectionLabel>
             {lang === 'vi' ? 'Về SpiceHome' : 'About SpiceHome'}
           </SectionLabel>
-          <h2 className="font-playfair text-3xl md:text-4xl text-primary-text mb-6">
-            {lang === 'vi'
-              ? 'Không chỉ là nơi ở - còn là trải nghiệm cuộc sống địa phương giữa lòng Sài Gòn'
-              : 'Not just a place to stay — a local living experience in the heart of Saigon'}
-          </h2>
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Không chỉ là nơi ở - còn là trải nghiệm cuộc sống địa phương giữa lòng Sài Gòn' : 'Not just a place to stay — a local living experience in the heart of Saigon'} />
           <p className="text-muted-text leading-relaxed text-base md:text-lg">
             {lang === 'vi'
               ? 'SpiceHome không đơn thuần là nơi lưu trú. Chúng tôi muốn bạn cảm nhận Sài Gòn như một người dân địa phương — từ đường phố nhộn nhịp với chợ địa phương ban ngày đến con phố yên tĩnh vào ban đêm. Chúng tôi luôn sẵn sàng hỗ trợ giúp bạn khám phá thành phố này theo cách tốt nhất.'
@@ -68,9 +65,7 @@ export default function HomePage() {
             <SectionLabel>
               {lang === 'vi' ? 'Phòng nổi bật' : 'Featured Rooms'}
             </SectionLabel>
-            <h2 className="font-playfair text-3xl md:text-4xl text-primary-text">
-              {lang === 'vi' ? 'Không gian của bạn' : 'Your space'}
-            </h2>
+            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text" text={lang === 'vi' ? 'Không gian của bạn' : 'Your space'} />
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -84,9 +79,7 @@ export default function HomePage() {
           <AnimateOnScroll className="text-center mt-12">
             <Link
               href="/rooms"
-              className="inline-block border border-primary-text/30 text-primary-text text-xs font-medium
-                         uppercase tracking-widest px-8 py-3 hover:bg-dark hover:text-white hover:border-dark
-                         transition-colors duration-200"
+              className="btn btn-outline-dark"
             >
               {lang === 'vi' ? 'Xem tất cả phòng' : 'View All Rooms'}
             </Link>
@@ -101,9 +94,7 @@ export default function HomePage() {
             <SectionLabel>
               {lang === 'vi' ? 'Tại sao chọn chúng tôi' : 'Why SpiceHome'}
             </SectionLabel>
-            <h2 className="font-playfair text-3xl md:text-4xl text-primary-text">
-              {lang === 'vi' ? 'Chúng tôi khác biệt ra sao' : 'What makes us different'}
-            </h2>
+            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text" text={lang === 'vi' ? 'Chúng tôi khác biệt ra sao' : 'What makes us different'} />
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
@@ -111,9 +102,10 @@ export default function HomePage() {
               const Icon = item.icon
               const content = lang === 'vi' ? item.vi : item.en
               return (
-                <AnimateOnScroll key={i} delay={i * 100} className="text-center">
-                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
-                    <Icon size={20} className="text-accent" />
+                <AnimateOnScroll key={i} delay={i * 100} className="text-center group">
+                  <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4
+                                  transition-[background-color,transform] duration-300 group-hover:bg-accent group-hover:scale-110">
+                    <Icon size={20} className="text-accent transition-colors duration-300 group-hover:text-white" />
                   </div>
                   <h3 className="font-playfair text-lg text-primary-text mb-2">{content.title}</h3>
                   <p className="text-sm text-muted-text leading-relaxed">{content.desc}</p>
@@ -131,6 +123,7 @@ export default function HomePage() {
       <section className="relative bg-dark py-20 md:py-28 overflow-hidden">
         <Image
           src="/images/common/area1.jpg"
+          sizes="100vw"
           alt="Phú Nhuận neighbourhood"
           fill
           className="object-cover opacity-20"
@@ -139,11 +132,7 @@ export default function HomePage() {
           <SectionLabel className="text-accent">
             {lang === 'vi' ? 'Khám phá xung quanh' : 'Explore the neighbourhood'}
           </SectionLabel>
-          <h2 className="font-playfair text-3xl md:text-4xl text-white mb-6">
-            {lang === 'vi'
-              ? 'Phú Nhuận — Sài Gòn nguyên bản'
-              : 'Phú Nhuận — authentic Saigon'}
-          </h2>
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-white mb-6" text={lang === 'vi' ? 'Phú Nhuận — Sài Gòn nguyên bản' : 'Phú Nhuận — authentic Saigon'} />
           <p className="text-white/70 leading-relaxed mb-10">
             {lang === 'vi'
               ? 'Từ bát phở sáng sớm đến phố đi bộ về khuya — chúng tôi đã chuẩn bị sẵn hướng dẫn địa phương dành riêng cho bạn.'
@@ -151,8 +140,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/local-guide"
-            className="inline-block bg-accent text-white text-xs font-medium uppercase tracking-widest
-                       px-8 py-3 hover:bg-accent-hover transition-colors duration-200"
+            className="btn btn-primary"
           >
             {lang === 'vi' ? 'Xem Hướng Dẫn Địa Phương' : 'Explore Local Guide'}
           </Link>
@@ -162,21 +150,18 @@ export default function HomePage() {
       {/* 7. Book CTA */}
       <section className="bg-accent py-16 md:py-20">
         <AnimateOnScroll className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-playfair text-3xl md:text-4xl text-white mb-4">
-            {lang === 'vi' ? 'Sẵn sàng đặt phòng?' : 'Ready to book?'}
-          </h2>
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-white mb-4" text={lang === 'vi' ? 'Sẵn sàng đặt phòng?' : 'Ready to book?'} />
           <p className="text-white/80 mb-8 leading-relaxed">
             {lang === 'vi'
               ? 'Đặt phòng qua Airbnb — nhanh chóng, an toàn và được đảm bảo bởi Airbnb Guest Protection.'
               : 'Book through Airbnb — fast, secure and covered by Airbnb Guest Protection.'}
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
             <a
               href="https://www.airbnb.com/users/show/479055797"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-white text-accent text-sm font-medium uppercase tracking-widest
-                         px-10 py-4 hover:bg-dark hover:text-white transition-colors duration-200"
+              className="btn btn-white"
             >
               {lang === 'vi' ? 'Đặt Phòng Ngay' : 'Book on Airbnb'}
             </a>
@@ -184,8 +169,7 @@ export default function HomePage() {
               href="https://beacons.ai/spicehomesaigon"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border border-white text-white text-sm font-medium uppercase tracking-widest
-                         px-10 py-4 hover:bg-white hover:text-accent transition-colors duration-200"
+              className="btn btn-outline-on-accent"
             >
               {lang === 'vi' ? 'Đặt Trực Tiếp' : 'Book Directly'}
             </a>

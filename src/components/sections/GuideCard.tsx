@@ -13,14 +13,14 @@ export function GuideCard({ item }: Props) {
   const { lang } = useLang()
 
   return (
-    <div className="bg-surface border border-border hover:shadow-md transition-shadow duration-300 overflow-hidden">
+    <div className="bg-surface border border-border card-lift overflow-hidden group h-full">
       {item.photo && (
-        <div className="relative w-full aspect-[3/2]">
+        <div className="relative w-full aspect-[3/2] overflow-hidden">
           <Image
             src={item.photo}
             alt={item.name[lang]}
             fill
-            className="object-cover"
+            className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </div>
@@ -56,7 +56,7 @@ export function GuideCard({ item }: Props) {
             href={item.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 mt-4 text-xs font-medium uppercase tracking-widest
+            className="inline-flex items-center gap-1.5 mt-2 py-2 text-xs font-medium uppercase tracking-widest
                        text-accent hover:text-accent-hover transition-colors duration-200"
           >
             {lang === 'vi' ? 'Xem bản đồ' : 'View on Map'}

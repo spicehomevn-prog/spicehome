@@ -60,57 +60,167 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Side-entering animations must never create a sideways scroll on phones */
+html, body { overflow-x: clip; }
+
 body {
   background-color: var(--color-background);
   color: var(--color-primary-text);
 }
 
-/* Scroll-triggered animations */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+/* ───────────────────────── Motion ─────────────────────────
+   Only transform + opacity are animated (cheap on phones).
+   Distances are shorter on small screens. */
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-shift: 16px;
+}
+@media (min-width: 768px) {
+  :root { --reveal-shift: 28px; }
 }
 
-.animate-on-scroll.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+/* Scroll-triggered block animations (AnimateOnScroll) */
+.animate-on-scroll,
 .animate-fade {
   opacity: 0;
-  transition: opacity 0.7s ease-out;
+  transition: opacity 0.6s ease-out, transform 0.7s var(--ease-smooth);
 }
+.animate-on-scroll { transform: translate3d(0, var(--reveal-shift), 0); }
+.animate-on-scroll[data-dir='left']  { transform: translate3d(calc(var(--reveal-shift) * -1), 0, 0); }
+.animate-on-scroll[data-dir='right'] { transform: translate3d(var(--reveal-shift), 0, 0); }
+.animate-on-scroll[data-dir='scale'] { transform: scale(0.95); }
 
+.animate-on-scroll.in-view,
 .animate-fade.in-view {
   opacity: 1;
+  transform: none;
 }
 
-/* Delay utilities */
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-.delay-500 { transition-delay: 500ms; }
+/* Headings: each word slides up out of a mask (AnimatedHeading) */
+.reveal-heading .rh-line { display: block; }
+.reveal-heading .rh-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for Vietnamese stacked accents, italics and descenders */
+  padding: 0.22em 0.08em 0.18em;
+  margin: -0.22em -0.08em -0.18em;
+}
+.reveal-heading .rh-word > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  transition: transform 0.75s var(--ease-smooth), opacity 0.45s ease-out;
+  transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+  will-change: transform;
+}
+.reveal-heading.in-view .rh-word > span {
+  opacity: 1;
+  transform: none;
+}
 
-/* Hero fade-in */
+/* Section label: a short accent rule draws in before the text */
+.section-label::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 28px;
+  height: 1px;
+  margin-right: 12px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-smooth) 0.1s;
+}
+.section-label.in-view::before { transform: scaleX(1); }
+
+/* Hero entrance */
 @keyframes heroFadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 20px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-text       { animation: heroFadeIn 0.9s var(--ease-smooth) both; }
+.hero-text-delay { animation: heroFadeIn 0.9s var(--ease-smooth) 0.55s both; }
+.hero-cta        { animation: heroFadeIn 0.9s var(--ease-smooth) 0.8s both; }
+
+/* Slow zoom on hero photos — larger screens only */
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+@media (min-width: 768px) {
+  .kenburns { animation: kenBurns 20s ease-out both; }
 }
 
-.hero-text {
-  animation: heroFadeIn 1s ease-out forwards;
+/* Lightbox */
+@keyframes lightboxIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lightboxPhotoIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
 }
+.lightbox       { animation: lightboxIn 0.2s ease-out both; overscroll-behavior: contain; }
+.lightbox-photo { animation: lightboxPhotoIn 0.3s var(--ease-smooth) both; }
 
-.hero-text-delay {
-  opacity: 0;
-  animation: heroFadeIn 1s ease-out 0.4s forwards;
-}
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  /* Buttons: the fill colour wipes in from the left on hover, and the button
+     dips slightly when pressed (the feedback phones get instead of hover). */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden text-center
+           text-xs font-medium uppercase tracking-widest px-7 py-3.5 min-h-[44px];
+    isolation: isolate;
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease-smooth);
+  }
+  .btn:active { transform: scale(0.97); }
+  @media (hover: hover) {
+    .btn:hover::before { transform: scaleX(1); }
+    .btn:hover { color: var(--btn-hover-text, #fff); border-color: var(--btn-hover-border, currentColor); }
+    .btn:hover .btn-arrow { transform: translateX(4px); }
+  }
+  .btn-arrow { transition: transform 0.3s var(--ease-smooth); }
 
-.hero-cta {
-  opacity: 0;
-  animation: heroFadeIn 1s ease-out 0.8s forwards;
+  .btn-primary       { @apply bg-accent text-white; --btn-fill: #A8622E; --btn-hover-border: transparent; }
+  .btn-white         { @apply bg-white text-accent; --btn-fill: #1A1A18; --btn-hover-border: transparent; }
+  .btn-outline       { @apply border border-accent text-accent; --btn-fill: #C4773B; --btn-hover-border: #C4773B; }
+  .btn-outline-light { @apply border border-white/70 text-white; --btn-fill: #fff; --btn-hover-text: #1A1A18; --btn-hover-border: #fff; }
+  .btn-outline-dark  { @apply border border-primary-text/30 text-primary-text; --btn-fill: #1A1A18; --btn-hover-border: #1A1A18; }
+  .btn-outline-on-accent { @apply border border-white text-white; --btn-fill: #fff; --btn-hover-text: #C4773B; --btn-hover-border: #fff; }
+
+  /* Cards lift a little on hover */
+  .card-lift {
+    transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s ease;
+  }
+  @media (hover: hover) {
+    .card-lift:hover { transform: translate3d(0, -4px, 0); box-shadow: 0 14px 34px rgba(26, 26, 24, 0.10); }
+  }
+
+  /* Navbar link underline */
+  .nav-link { position: relative; padding-block: 6px; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: #C4773B;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+  .nav-link[aria-current='page']::after { transform: scaleX(1); }
+  @media (hover: hover) {
+    .nav-link:hover::after { transform: scaleX(1); }
+  }
 }
 
 /* Hide scrollbar for thumbnail strip */
@@ -120,4 +230,22 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Respect "reduce motion": show everything in place, no movement */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .animate-on-scroll,
+  .animate-fade,
+  .reveal-heading .rh-word > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

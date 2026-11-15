@@ -1,10 +1,14 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
+  // hover: styles only on devices with a real pointer — no "stuck" hover on phones
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/context/**/*.{js,ts,jsx,tsx}', // the photo lightbox lives here
+    './src/lib/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {

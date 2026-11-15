@@ -6,6 +6,7 @@ import { Users, BedDouble, Images } from 'lucide-react'
 import type { Room } from '@/lib/data/rooms'
 import { useLang } from '@/context/LanguageContext'
 import { useGallery } from '@/context/GalleryContext'
+import { smallSrc } from '@/lib/img'
 
 interface Props {
   room: Room
@@ -19,7 +20,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
   if (layout === 'list') {
     const listRoomLabel = lang === 'vi' ? `Phòng ${room.number}` : `Room ${room.number}`
     return (
-      <div className="flex flex-col md:flex-row gap-0 border border-border hover:shadow-md transition-shadow duration-300 bg-surface">
+      <div className="flex flex-col md:flex-row gap-0 border border-border bg-surface card-lift group">
         {/* Clickable image */}
         <button
           onClick={() => openGallery({ images: room.images, roomLabel: listRoomLabel })}
@@ -27,13 +28,13 @@ export function RoomCard({ room, layout = 'card' }: Props) {
           aria-label={`${lang === 'vi' ? 'Xem ảnh' : 'View photos'} ${listRoomLabel}`}
         >
           <Image
-            src={room.images[0]}
+            src={smallSrc(room.images[0])}
             alt={room.name[lang]}
             fill
-            className="object-cover hover:scale-105 transition-transform duration-500"
+            className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
           />
           {room.images.length > 1 && (
-            <span className="absolute bottom-3 right-3 bg-black/60 text-white text-xs
+            <span className="absolute bottom-3 right-3 bg-black/60 text-white text-xs rounded-sm
                              flex items-center gap-1.5 px-2.5 py-1">
               <Images size={12} />
               {room.images.length}
@@ -42,7 +43,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
         </button>
 
         {/* Details */}
-        <div className="flex flex-col justify-center p-8 flex-1">
+        <div className="flex flex-col justify-center p-6 md:p-8 flex-1">
           <p className="text-sm font-medium uppercase tracking-widest text-accent mb-3">
             {lang === 'vi' ? `Phòng ${room.number}` : `Room ${room.number}`}
           </p>
@@ -78,8 +79,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/rooms/${room.id}`}
-              className="inline-block bg-accent text-white text-xs font-medium uppercase tracking-widest
-                         px-7 py-3 hover:bg-accent-hover transition-colors duration-200"
+              className="btn btn-primary"
             >
               {lang === 'vi' ? 'Xem Chi Tiết' : 'View Details'}
             </Link>
@@ -87,8 +87,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
               href={room.airbnbUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border border-accent text-accent text-xs font-medium uppercase tracking-widest
-                         px-7 py-3 hover:bg-accent hover:text-white transition-colors duration-200"
+              className="btn btn-outline"
             >
               {lang === 'vi' ? 'Đặt trên Airbnb' : 'Book on Airbnb'}
             </a>
@@ -103,7 +102,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
   const roomLabel = lang === 'vi' ? `Phòng ${room.number}` : `Room ${room.number}`
 
   return (
-    <div className="bg-surface border border-border hover:shadow-md transition-shadow duration-300 group">
+    <div className="bg-surface border border-border card-lift group h-full">
       {/* Clickable image */}
       <button
         onClick={() => openGallery({ images: room.images, roomLabel })}
@@ -111,13 +110,13 @@ export function RoomCard({ room, layout = 'card' }: Props) {
         aria-label={`${lang === 'vi' ? 'Xem ảnh' : 'View photos'} ${roomLabel}`}
       >
         <Image
-          src={room.images[0]}
+          src={smallSrc(room.images[0])}
           alt={room.name[lang]}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
         />
         {room.images.length > 1 && (
-          <span className="absolute bottom-3 right-3 bg-black/60 text-white text-xs
+          <span className="absolute bottom-3 right-3 bg-black/60 text-white text-xs rounded-sm
                            flex items-center gap-1.5 px-2.5 py-1">
             <Images size={12} />
             {room.images.length}
@@ -142,8 +141,7 @@ export function RoomCard({ room, layout = 'card' }: Props) {
         </div>
         <Link
           href={`/rooms/${room.id}`}
-          className="inline-block border border-accent text-accent text-xs font-medium uppercase tracking-widest
-                     px-5 py-2.5 hover:bg-accent hover:text-white transition-colors duration-200"
+          className="btn btn-outline"
         >
           {lang === 'vi' ? 'Xem Chi Tiết' : 'View Details'}
         </Link>

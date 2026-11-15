@@ -1,17 +1,17 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { GalleryProvider } from '@/context/GalleryContext'
 
 const playfair = Playfair_Display({
-  subsets: ['latin'],
+  subsets: ['latin', 'vietnamese'],
   variable: '--font-playfair',
   display: 'swap',
 })
 
 const inter = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'vietnamese'],
   variable: '--font-inter',
   display: 'swap',
 })
@@ -44,6 +44,13 @@ export const metadata: Metadata = {
     description: 'Cozy authentic homestay in Phú Nhuận, Saigon',
     images: ['/images/og-image.jpg'],
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover', // lets the lightbox and booking bar respect the notch / home bar
+  themeColor: '#1A1A18',
 }
 
 export default function RootLayout({

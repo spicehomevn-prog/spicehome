@@ -2,6 +2,7 @@
 
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 import { RoomCard } from '@/components/sections/RoomCard'
 import { rooms } from '@/lib/data/rooms'
 import { useLang } from '@/context/LanguageContext'
@@ -17,9 +18,7 @@ export default function RoomsPage() {
       {/* Page header */}
       <div className="bg-dark pt-32 pb-16 px-6 text-center">
         <SectionLabel className="text-accent/80">SpiceHome</SectionLabel>
-        <h1 className="font-playfair italic text-white text-4xl md:text-5xl">
-          {lang === 'vi' ? 'Phòng của chúng tôi' : 'Our Rooms'}
-        </h1>
+        <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Phòng của chúng tôi' : 'Our Rooms'} />
         <p className="text-white/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
             ? 'Mỗi phòng có phong cách riêng, đầy đủ tiện nghi và ấm cúng.'
@@ -74,21 +73,18 @@ export default function RoomsPage() {
 
       {/* Book CTA */}
       <section className="bg-accent py-14 text-center px-6">
-        <h2 className="font-playfair text-2xl md:text-3xl text-white mb-4">
-          {lang === 'vi' ? 'Tìm được phòng ưng ý?' : 'Found the perfect room?'}
-        </h2>
+        <AnimatedHeading as="h2" className="font-playfair text-2xl md:text-3xl text-white mb-4" text={lang === 'vi' ? 'Tìm được phòng ưng ý?' : 'Found the perfect room?'} />
         <p className="text-white/80 mb-7 text-sm">
           {lang === 'vi'
             ? 'Đặt ngay trực tiếp với chúng tôi hoặc qua Airbnb'
             : 'Book now via Airbnb — instant confirmation, secure payment.'}
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
           <a
             href="https://www.airbnb.com/users/show/479055797"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-white text-accent text-xs font-medium uppercase tracking-widest
-                       px-8 py-3 hover:bg-dark hover:text-white transition-colors duration-200"
+            className="btn btn-white"
           >
             {lang === 'vi' ? 'Xem Tất Cả Trên Airbnb' : 'View All on Airbnb'}
           </a>
@@ -96,8 +92,7 @@ export default function RoomsPage() {
             href="https://beacons.ai/spicehomesaigon"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-white text-white text-xs font-medium uppercase tracking-widest
-                       px-8 py-3 hover:bg-white hover:text-accent transition-colors duration-200"
+            className="btn btn-outline-on-accent"
           >
             {lang === 'vi' ? 'Đặt Trực Tiếp' : 'Book Directly'}
           </a>

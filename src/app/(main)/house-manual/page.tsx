@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 import { useLang } from '@/context/LanguageContext'
 
 interface ManualSection {
@@ -210,9 +211,7 @@ export default function HouseManualPage() {
       {/* Page header */}
       <div className="bg-dark pt-32 pb-16 px-6 text-center">
         <SectionLabel className="text-accent/80">SpiceHome</SectionLabel>
-        <h1 className="font-playfair italic text-white text-4xl md:text-5xl">
-          {lang === 'vi' ? 'Hướng Dẫn' : 'House Manual'}
-        </h1>
+        <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Hướng Dẫn' : 'House Manual'} />
         <p className="text-white/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
             ? 'Mọi thông tin bạn cần để có một kỳ lưu trú thoải mái tại SpiceHome.'
@@ -247,8 +246,7 @@ export default function HouseManualPage() {
               href="https://wa.me/84904955479"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-accent text-white text-xs font-medium uppercase tracking-widest
-                         px-7 py-3 hover:bg-accent-hover transition-colors duration-200"
+              className="btn btn-primary"
             >
               WhatsApp
             </a>
@@ -256,8 +254,7 @@ export default function HouseManualPage() {
               href="https://www.facebook.com/spicehomevn"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block border border-border text-primary-text text-xs font-medium uppercase tracking-widest
-                         px-7 py-3 hover:bg-dark hover:text-white hover:border-dark transition-colors duration-200"
+              className="btn btn-outline-dark"
             >
               Facebook
             </a>

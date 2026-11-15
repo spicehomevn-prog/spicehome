@@ -3,6 +3,7 @@
 import { Utensils, ShoppingBag, Landmark, Bus, Leaf, Coffee, Sparkles } from 'lucide-react'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 import { GuideCard } from '@/components/sections/GuideCard'
 import { guideByCategory } from '@/lib/data/guide'
 import { useLang } from '@/context/LanguageContext'
@@ -60,9 +61,7 @@ export default function LocalGuidePage() {
       {/* Page header */}
       <div className="bg-dark pt-32 pb-16 px-6 text-center">
         <SectionLabel className="text-accent/80">SpiceHome</SectionLabel>
-        <h1 className="font-playfair italic text-white text-4xl md:text-5xl">
-          {lang === 'vi' ? 'Hướng Dẫn Địa Phương' : 'Local Guide'}
-        </h1>
+        <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Hướng Dẫn Địa Phương' : 'Local Guide'} />
         <p className="text-white/60 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
             ? 'Được tuyển chọn bởi host Hải — những địa điểm yêu thích và lời khuyên thực tế cho chuyến đi của bạn.'
@@ -76,9 +75,7 @@ export default function LocalGuidePage() {
           <SectionLabel>
             {lang === 'vi' ? 'Khu vực của chúng tôi' : 'Our neighbourhood'}
           </SectionLabel>
-          <h2 className="font-playfair text-3xl md:text-4xl text-primary-text mb-6">
-            {lang === 'vi' ? 'Quận Phú Nhuận' : 'Phú Nhuận District'}
-          </h2>
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Quận Phú Nhuận' : 'Phú Nhuận District'} />
           <p className="text-muted-text leading-relaxed mb-4">
             {lang === 'vi'
               ? 'Phú Nhuận nằm cách trung tâm Sài Gòn 4.7 km về phía tây bắc — đủ gần để tiện đi lại, đủ xa để tránh ồn ào. Khu phố sôi động với hơn 220 quán ăn trên phố Phan Xích Long, công viên Gia Định xanh mát và những con hẻm đậm chất Sài Gòn xưa.'
@@ -137,9 +134,7 @@ export default function LocalGuidePage() {
                   <p className="text-xs font-medium uppercase tracking-widest text-accent">
                     {content.label}
                   </p>
-                  <h2 className="font-playfair text-2xl md:text-3xl text-primary-text">
-                    {content.title}
-                  </h2>
+                  <AnimatedHeading as="h2" className="font-playfair text-2xl md:text-3xl text-primary-text" text={content.title} />
                 </div>
               </AnimateOnScroll>
 
@@ -172,8 +167,7 @@ export default function LocalGuidePage() {
             href="https://wa.me/84904955479"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block border border-accent text-accent text-xs font-medium uppercase tracking-widest
-                       px-8 py-3 hover:bg-accent hover:text-white transition-colors duration-200"
+            className="btn btn-outline"
           >
             {lang === 'vi' ? 'Nhắn tin với Host' : 'Message the Host'}
           </a>

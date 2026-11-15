@@ -1,0 +1,8 @@
+{
+  "name": "spicehome-scripts",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@img/sharp-win32-x64": "0.35.5"
+  }
+}

@@ -17,3 +17,7 @@ next-env.d.ts
 # Local secrets and tools
 *.txt
 .claude/
+
+# Image tooling
+/originals/
+/scripts/node_modules/

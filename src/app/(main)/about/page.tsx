@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Phone, Mail, MessageCircle } from 'lucide-react'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
+import { AnimatedHeading } from '@/components/ui/AnimatedHeading'
 import { useLang } from '@/context/LanguageContext'
 
 export default function AboutPage() {
@@ -14,9 +15,7 @@ export default function AboutPage() {
       {/* Page header */}
       <div className="bg-dark pt-32 pb-16 px-6 text-center">
         <SectionLabel className="text-accent/80">SpiceHome</SectionLabel>
-        <h1 className="font-playfair italic text-white text-4xl md:text-5xl">
-          {lang === 'vi' ? 'Về Chúng Tôi' : 'About Us'}
-        </h1>
+        <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Về Chúng Tôi' : 'About Us'} />
         <p className="text-white/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
             ? 'Những người bạn địa phương — sẵn sàng chia sẻ Sài Gòn với bạn.'
@@ -28,10 +27,11 @@ export default function AboutPage() {
       <section className="bg-surface py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <AnimateOnScroll>
+            <AnimateOnScroll direction="left">
               <div className="relative h-80 md:h-[480px] overflow-hidden">
                 <Image
                   src="/images/common/staircase.jpg"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   alt="SpiceHome interior"
                   fill
                   className="object-cover"
@@ -39,15 +39,11 @@ export default function AboutPage() {
               </div>
             </AnimateOnScroll>
 
-            <AnimateOnScroll delay={150}>
+            <AnimateOnScroll delay={150} direction="right">
               <SectionLabel>
                 {lang === 'vi' ? 'Câu chuyện của chúng tôi' : 'Our story'}
               </SectionLabel>
-              <h2 className="font-playfair text-3xl md:text-4xl text-primary-text mb-6">
-                {lang === 'vi'
-                  ? 'Không chỉ là phòng — là trải nghiệm'
-                  : 'Not just a room — an experience'}
-              </h2>
+              <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Không chỉ là phòng — là trải nghiệm' : 'Not just a room — an experience'} />
               <div className="space-y-4 text-muted-text leading-relaxed text-sm md:text-base">
                 <p>
                   {lang === 'vi'
@@ -77,15 +73,13 @@ export default function AboutPage() {
             <SectionLabel>
               {lang === 'vi' ? 'Host của bạn' : 'Your hosts'}
             </SectionLabel>
-            <h2 className="font-playfair text-3xl md:text-4xl text-primary-text">
-              {lang === 'vi' ? 'Gặp gỡ chúng tôi' : 'Meet us'}
-            </h2>
+            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text" text={lang === 'vi' ? 'Gặp gỡ chúng tôi' : 'Meet us'} />
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {/* Hải */}
             <AnimateOnScroll>
-              <div className="bg-surface border border-border p-8 text-center">
+              <div className="bg-surface border border-border p-8 text-center card-lift h-full">
                 <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-5">
                   <span className="font-playfair text-accent text-2xl">H</span>
                 </div>
@@ -121,7 +115,7 @@ export default function AboutPage() {
 
             {/* Thanh */}
             <AnimateOnScroll delay={100}>
-              <div className="bg-surface border border-border p-8 text-center">
+              <div className="bg-surface border border-border p-8 text-center card-lift h-full">
                 <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-5">
                   <span className="font-playfair text-accent text-2xl">T</span>
                 </div>
@@ -160,11 +154,7 @@ export default function AboutPage() {
             <SectionLabel>
               {lang === 'vi' ? 'Cam kết của chúng tôi' : 'Our values'}
             </SectionLabel>
-            <h2 className="font-playfair text-3xl md:text-4xl text-primary-text mb-10">
-              {lang === 'vi'
-                ? '"Nơi lưu trú ấm cúng, giữa thành phố sôi động"'
-                : '"A cozy home in a vibrant city"'}
-            </h2>
+            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-10" text={lang === 'vi' ? '"Nơi lưu trú ấm cúng, giữa thành phố sôi động"' : '"A cozy home in a vibrant city"'} />
           </AnimateOnScroll>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
             {[
@@ -202,9 +192,7 @@ export default function AboutPage() {
             <SectionLabel>
               {lang === 'vi' ? 'Liên hệ' : 'Get in touch'}
             </SectionLabel>
-            <h2 className="font-playfair text-3xl text-primary-text mb-8">
-              {lang === 'vi' ? 'Chúng tôi luôn ở đây' : 'We\'re always here'}
-            </h2>
+            <AnimatedHeading as="h2" className="font-playfair text-3xl text-primary-text mb-8" text={lang === 'vi' ? 'Chúng tôi luôn ở đây' : 'We\'re always here'} />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100} className="space-y-4">
             <a
