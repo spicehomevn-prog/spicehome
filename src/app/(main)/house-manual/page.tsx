@@ -19,16 +19,16 @@ const sections: ManualSection[] = [
     vi: {
       title: 'Check-in & Check-out',
       content: [
-        'Nhận phòng sớm hoặc trả phòng muộn có thể được sắp xếp tùy thuộc vào lịch phòng — vui lòng liên hệ trước.',
-        'Quy trình tự nhận phòng/ trả phòng 24/7 thuận tiện theo hướng dẫn chi tiết được gửi trước ngày nhận phòng',
+        'Chúng tôi có thể sắp xếp nhận phòng sớm hoặc trả phòng muộn tùy lịch phòng, bạn vui lòng liên hệ trước.',
+        'Bạn tự nhận phòng và trả phòng 24/7 theo hướng dẫn chi tiết chúng tôi gửi trước ngày nhận phòng.',
         'Mã khóa phòng sẽ được gửi qua tin nhắn trước ngày nhận phòng.',
       ],
     },
     en: {
       title: 'Check-in & Check-out',
       content: [
-        'Early check-in or late check-out can be arranged depending on room availability — please contact us in advance.',
-        'Convenient 24/7 self check-in / check-out — detailed instructions will be sent before your arrival date.',
+        'Early check-in or late check-out can be arranged depending on room availability. Please contact us in advance.',
+        'Self check-in and check-out are available 24/7. We send detailed instructions before your arrival date.',
         'The door code will be sent by message before your arrival date.',
       ],
     },
@@ -39,7 +39,7 @@ const sections: ManualSection[] = [
       title: 'WiFi & Thiết Bị',
       content: [
         'WiFi | Mật khẩu: được cung cấp cùng với thông tin nhận phòng',
-        'Mỗi phòng có điều hòa nhiệt độ riêng — điều chỉnh theo nhiệt độ thoải mái của bạn.',
+        'Mỗi phòng có điều hòa riêng, bạn chỉnh nhiệt độ tùy ý.',
         'Ổ cắm điện ở Việt Nam: 220V / 50Hz.',
         'Nếu gặp sự cố với thiết bị điện, liên hệ ngay với Hải hoặc Thanh.',
       ],
@@ -48,7 +48,7 @@ const sections: ManualSection[] = [
       title: 'WiFi & Devices',
       content: [
         'WiFi | Password: provided with your check-in details.',
-        'Each room has its own air conditioning — adjust to your preferred temperature.',
+        'Each room has its own air conditioning, so you can set the temperature you like.',
         'Vietnamese power sockets: 220V / 50Hz.',
         'If you experience any electrical issues, contact Hải or Thanh immediately.',
       ],
@@ -59,19 +59,19 @@ const sections: ManualSection[] = [
     vi: {
       title: 'Bếp & Ăn Uống (áp dụng với Chi nhánh 2)',
       content: [
-        'Bếp chung được sử dụng cho việc nấu ăn nhẹ — đun nước, hâm nóng thức ăn.',
+        'Bếp chung dùng để nấu nhẹ như đun nước, hâm nóng thức ăn.',
         'Vui lòng rửa sạch và cất đồ dùng sau khi sử dụng.',
         'Không nấu ăn có mùi nặng (cá, mắm) trong phòng riêng.',
-        'Đặt đồ ăn giao tận nơi qua Grab Food hoặc ShopeeFood — cực kỳ tiện lợi!',
+        'Đặt đồ ăn giao tận nơi qua Grab Food hoặc ShopeeFood, rất tiện!',
       ],
     },
     en: {
       title: 'Kitchen & Food (Branch 2 only)',
       content: [
-        'The shared kitchen is available for light cooking — boiling water, reheating food.',
+        'The shared kitchen is available for light cooking such as boiling water and reheating food.',
         'Please wash and put away dishes after use.',
         'Please avoid cooking strongly smelling food (fish sauce, fermented items) in your private room.',
-        'Order food delivery through Grab Food or ShopeeFood — extremely convenient!',
+        'Order food delivery through Grab Food or ShopeeFood. It is very convenient!',
       ],
     },
   },
@@ -80,7 +80,7 @@ const sections: ManualSection[] = [
     vi: {
       title: 'Đỗ Xe',
       content: [
-        'Có chỗ đỗ xe máy trong nhà — miễn phí cho khách.',
+        'Có chỗ đỗ xe máy trong nhà, miễn phí cho khách.',
         'Đỗ xe ô tô: có thể sắp xếp tại bãi đỗ gần nhà với phí hàng ngày. Liên hệ host để biết thêm chi tiết.',
         'Khách đến bằng Grab hoặc taxi: dừng trước cổng chính.',
       ],
@@ -88,7 +88,7 @@ const sections: ManualSection[] = [
     en: {
       title: 'Parking',
       content: [
-        'Indoor motorbike parking is available — free of charge for guests.',
+        'Indoor motorbike parking is available, free of charge for guests.',
         'Car parking: can be arranged at a nearby lot for a daily fee. Contact the host for details.',
         'Arriving by Grab or taxi: stop at the main entrance.',
       ],
@@ -99,9 +99,9 @@ const sections: ManualSection[] = [
     vi: {
       title: 'Nội Quy Nhà',
       content: [
-        'Không hút thuốc trong phòng và trong nhà — khu vực hút thuốc ở ngoài trời.',
+        'Không hút thuốc trong phòng và trong nhà. Khu vực hút thuốc ở ngoài trời.',
         'Không mang thú cưng.',
-        'Giữ yên tĩnh sau 22:00 — tôn trọng các khách khác và cư dân xung quanh.',
+        'Giữ yên tĩnh sau 22:00 để tôn trọng các khách khác và hàng xóm xung quanh.',
         'Không tổ chức tiệc hoặc tụ tập đông người trong phòng.',
         'Khách thăm bên ngoài không được ở lại qua đêm.',
         'Vui lòng tắt điều hòa và đèn khi ra ngoài.',
@@ -112,14 +112,14 @@ const sections: ManualSection[] = [
     en: {
       title: 'House Rules',
       content: [
-        'No smoking inside the rooms or building — designated outdoor smoking area.',
+        'No smoking inside the rooms or building. There is a designated smoking area outdoors.',
         'No pets allowed.',
-        'Keep noise down after 22:00 — out of respect for other guests and neighbours.',
+        'Keep noise down after 22:00 out of respect for other guests and neighbours.',
         'No parties or large gatherings in the rooms.',
         'Outside guests may not stay overnight.',
         'Please turn off the A/C and lights when leaving the room.',
         'No strongly smelling food (e.g. durian) in the rooms.',
-        'Please provide a photo of your National ID card (for Vietnamese guests) / passport and Vietnam entry stamp (for foreign nationals) — required for guest registration in accordance with current regulations.',
+        'Please provide a photo of your National ID card (for Vietnamese guests) / passport and Vietnam entry stamp (for foreign nationals). We need this for guest registration under current regulations.',
       ],
     },
   },
@@ -136,7 +136,7 @@ const sections: ManualSection[] = [
     en: {
       title: 'Shared Amenities',
       content: [
-        'Washing machine: shared — please do not use during quiet hours 22:00–6:00.',
+        'Washing machine: shared. Please do not use it during quiet hours 22:00–6:00.',
         'Room cleaning: for stays of 2 weeks or more, free weekly cleaning is included.',
         'Luggage storage: available before check-in or after check-out if needed.',
       ],
@@ -147,20 +147,20 @@ const sections: ManualSection[] = [
     vi: {
       title: 'Liên Hệ Khẩn Cấp',
       content: [
-        'Host Hải (Hailey): +84 904 955 479 — WhatsApp / Viber / Zalo (tiếng Việt & tiếng Anh)',
-        'Host Thanh: 0979 80 4343 — Zalo',
+        'Host Hải (Hailey): +84 904 955 479, WhatsApp / Viber / Zalo (tiếng Việt & tiếng Anh)',
+        'Host Thanh: 0979 80 4343, Zalo',
         'Cảnh sát: 113 | Cứu thương: 115 | Cứu hỏa: 114',
-        'Bệnh viện gần nhất: Bệnh viện Đa Khoa Phú Nhuận — 8 Phan Đình Phùng, Phú Nhuận',
+        'Bệnh viện gần nhất: Bệnh viện Đa Khoa Phú Nhuận, 8 Phan Đình Phùng, Phú Nhuận',
         'Email: spicehomevn@gmail.com',
       ],
     },
     en: {
       title: 'Emergency Contacts',
       content: [
-        'Host Hải (Hailey): +84 904 955 479 — WhatsApp / Viber / Zalo (Vietnamese & English)',
-        'Host Thanh: 0979 80 4343 — Zalo',
+        'Host Hải (Hailey): +84 904 955 479, WhatsApp / Viber / Zalo (Vietnamese & English)',
+        'Host Thanh: 0979 80 4343, Zalo',
         'Police: 113 | Ambulance: 115 | Fire: 114',
-        'Nearest hospital: Phú Nhuận General Hospital — 8 Phan Đình Phùng, Phú Nhuận',
+        'Nearest hospital: Phú Nhuận General Hospital, 8 Phan Đình Phùng, Phú Nhuận',
         'Email: spicehomevn@gmail.com',
       ],
     },

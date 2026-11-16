@@ -18,14 +18,14 @@ const categories = [
   {
     key: 'cafes' as const,
     icon: Coffee,
-    vi: { label: 'Cà phê', title: 'Quán Cà Phê', desc: 'Những quán cà phê nổi bật gần homestay — từ không gian độc đáo đến quán mở cửa cả đêm.' },
-    en: { label: 'Cafés', title: 'Cafés', desc: 'Standout coffee spots near the homestay — from unique concept cafés to places open all night.' },
+    vi: { label: 'Cà phê', title: 'Quán Cà Phê', desc: 'Những quán cà phê đáng ghé gần homestay, từ quán có không gian lạ đến quán mở cửa cả đêm.' },
+    en: { label: 'Cafés', title: 'Cafés', desc: 'Coffee spots worth a visit near the homestay, from unusual concept cafés to places open all night.' },
   },
   {
     key: 'vegetarian' as const,
     icon: Leaf,
-    vi: { label: 'Quán Chay', title: 'Ăn Chay', desc: 'Những quán chay ngon trong khu vực — thích hợp cho ngày chay, khách ăn chay trường, hoặc ai muốn thử ẩm thực thuần chay Việt.' },
-    en: { label: 'Vegetarian', title: 'Vegetarian Eats', desc: 'Good vegetarian spots in the neighbourhood — ideal for veggie travellers or anyone wanting to try Vietnamese plant-based food.' },
+    vi: { label: 'Quán Chay', title: 'Ăn Chay', desc: 'Những quán chay ngon trong khu vực, hợp cho ngày ăn chay, khách ăn chay trường hoặc ai muốn thử món chay Việt.' },
+    en: { label: 'Vegetarian', title: 'Vegetarian Eats', desc: 'Good vegetarian spots in the neighbourhood, for vegetarian travellers or anyone who wants to try Vietnamese plant-based food.' },
   },
   {
     key: 'shopping' as const,
@@ -36,8 +36,8 @@ const categories = [
   {
     key: 'attractions' as const,
     icon: Landmark,
-    vi: { label: 'Tham quan', title: 'Địa Điểm Tham Quan', desc: 'Những nơi không thể bỏ qua khi ở Sài Gòn.' },
-    en: { label: 'Attractions', title: 'Places to Visit', desc: 'Must-see spots you cannot miss while in Saigon.' },
+    vi: { label: 'Tham quan', title: 'Địa Điểm Tham Quan', desc: 'Những nơi nên ghé khi ở Sài Gòn.' },
+    en: { label: 'Attractions', title: 'Places to Visit', desc: 'Places worth seeing while you are in Saigon.' },
   },
   {
     key: 'beauty' as const,
@@ -64,8 +64,8 @@ export default function LocalGuidePage() {
         <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Hướng Dẫn Địa Phương' : 'Local Guide'} />
         <p className="text-white/60 mt-4 max-w-2xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
-            ? 'Được tuyển chọn bởi host Hải — những địa điểm yêu thích và lời khuyên thực tế cho chuyến đi của bạn.'
-            : 'Curated by host Hải — favourite spots and practical tips for your stay in Saigon.'}
+            ? 'Host Hải tự tay chọn những địa điểm yêu thích và lời khuyên thực tế cho chuyến đi của bạn.'
+            : 'Chosen by host Hải: favourite spots and practical tips for your stay in Saigon.'}
         </p>
       </div>
 
@@ -78,8 +78,8 @@ export default function LocalGuidePage() {
           <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Quận Phú Nhuận' : 'Phú Nhuận District'} />
           <p className="text-muted-text leading-relaxed mb-4">
             {lang === 'vi'
-              ? 'Phú Nhuận nằm cách trung tâm Sài Gòn 4.7 km về phía tây bắc — đủ gần để tiện đi lại, đủ xa để tránh ồn ào. Khu phố sôi động với hơn 220 quán ăn trên phố Phan Xích Long, công viên Gia Định xanh mát và những con hẻm đậm chất Sài Gòn xưa.'
-              : 'Phú Nhuận lies 4.7 km northwest of central Saigon — close enough for easy access, far enough to escape the noise. A vibrant district with 220+ eateries on Phan Xích Long Street, the leafy Gia Định Park, and narrow alleyways full of old Saigon character.'}
+              ? 'Phú Nhuận nằm cách trung tâm Sài Gòn 4,7 km về phía tây bắc, đủ gần để tiện đi lại, đủ xa để tránh ồn ào. Khu phố sôi động với hơn 220 quán ăn trên phố Phan Xích Long, công viên Gia Định xanh mát và những con hẻm đậm chất Sài Gòn xưa.'
+              : 'Phú Nhuận lies 4.7 km northwest of central Saigon, close enough for easy access, far enough to escape the noise. A lively district with 220+ eateries on Phan Xích Long Street, the leafy Gia Định Park, and narrow alleyways full of old Saigon character.'}
           </p>
           <p className="text-muted-text leading-relaxed">
             {lang === 'vi'

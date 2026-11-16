@@ -37,13 +37,13 @@ export function Hero() {
           className="font-playfair italic text-white text-[2.1rem] leading-[1.2] md:text-5xl md:leading-tight mb-5 md:mb-6"
           lines={lang === 'vi'
             ? ['Không gian lưu trú ấm cúng', 'giữa lòng Sài Gòn']
-            : ['Your cozy home', 'in the heart of Saigon']}
+            : ['A cozy place to stay', 'in the middle of Saigon']}
         />
 
         <p className="hero-text-delay font-inter text-white/80 text-base md:text-lg max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed">
           {lang === 'vi'
-            ? 'Không chỉ là nơi lưu trú, mà là một góc Sài Gòn ấm áp để bạn tận hưởng và nghỉ ngơi.'
-            : 'Cozy, authentic stays — we don\'t just rent you a room, we share our Saigon with you.'}
+            ? 'Một góc Sài Gòn ấm áp để bạn nghỉ ngơi và tận hưởng.'
+            : 'A cozy room, and hosts who share their Saigon with you.'}
         </p>
 
         {/* Phone: one main button, two secondary side by side. Desktop: one row. */}

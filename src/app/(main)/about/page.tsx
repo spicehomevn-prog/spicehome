@@ -18,8 +18,8 @@ export default function AboutPage() {
         <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Về Chúng Tôi' : 'About Us'} />
         <p className="text-white/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
-            ? 'Những người bạn địa phương — sẵn sàng chia sẻ Sài Gòn với bạn.'
-            : 'Your local friends — ready to share Saigon with you.'}
+            ? 'Những người bạn địa phương, sẵn sàng chia sẻ Sài Gòn với bạn.'
+            : 'Your local friends, ready to share Saigon with you.'}
         </p>
       </div>
 
@@ -43,22 +43,22 @@ export default function AboutPage() {
               <SectionLabel>
                 {lang === 'vi' ? 'Câu chuyện của chúng tôi' : 'Our story'}
               </SectionLabel>
-              <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Không chỉ là phòng — là trải nghiệm' : 'Not just a room — an experience'} />
+              <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Bắt đầu từ tình yêu với Sài Gòn' : 'It started with a love for Saigon'} />
               <div className="space-y-4 text-muted-text leading-relaxed text-sm md:text-base">
                 <p>
                   {lang === 'vi'
-                    ? 'SpiceHome ra đời từ tình yêu dành cho Sài Gòn và mong muốn chia sẻ thành phố này với du khách theo cách chân thật nhất. Chúng tôi không muốn bạn chỉ ngủ và ra đi — chúng tôi muốn bạn thật sự cảm nhận được nhịp sống của khu phố Phú Nhuận.'
-                    : 'SpiceHome was born from a love of Saigon and the desire to share this city with travellers in the most authentic way. We don\'t want you to just sleep and leave — we want you to truly feel the rhythm of life in Phú Nhuận.'}
+                    ? 'SpiceHome ra đời từ tình yêu dành cho Sài Gòn và mong muốn chia sẻ thành phố này với du khách theo cách chân thật nhất. Chúng tôi muốn bạn thật sự cảm nhận được nhịp sống của khu phố Phú Nhuận, chứ không chỉ ghé ngủ rồi đi.'
+                    : 'SpiceHome was born from a love of Saigon and the desire to share this city with travellers in the most authentic way. We don\'t want you to just sleep and leave. We want you to truly feel the rhythm of life in Phú Nhuận.'}
                 </p>
                 <p>
                   {lang === 'vi'
-                    ? 'Từ những bát phở buổi sáng ở góc phố quen, những quán cà phê cóc yên tĩnh đến chợ truyền thống tấp nập — Phú Nhuận có tất cả những gì làm nên Sài Gòn chân thật. Và chúng tôi ở đây để dẫn bạn khám phá điều đó.'
-                    : 'From morning phở at the familiar corner stall, to quiet neighbourhood cafes and bustling traditional markets — Phú Nhuận has everything that makes Saigon real. And we are here to guide you through it.'}
+                    ? 'Tô phở buổi sáng ở góc phố quen, quán cà phê cóc yên tĩnh, chợ truyền thống tấp nập: Phú Nhuận có đủ những thứ làm nên Sài Gòn. Chúng tôi ở đây để dẫn bạn đi khám phá.'
+                    : 'Morning phở at the corner stall, quiet neighbourhood cafés, busy traditional markets: Phú Nhuận has what makes Saigon feel like Saigon. We are here to show you around.'}
                 </p>
                 <p>
                   {lang === 'vi'
-                    ? 'Mỗi phòng tại SpiceHome được thiết kế để bạn cảm thấy như đang ở nhà — không quá xa hoa, không quá tối giản. Đúng mức để bạn thoải mái, thư giãn và sẵn sàng cho những chuyến khám phá tiếp theo.'
-                    : 'Every room at SpiceHome is designed to make you feel at home — not too lavish, not too bare. Just right for you to relax, unwind, and be ready for the next adventure.'}
+                    ? 'Mỗi phòng tại SpiceHome được thiết kế để bạn cảm thấy như đang ở nhà, không quá xa hoa, cũng không quá tối giản. Vừa đủ để bạn thoải mái, thư giãn và sẵn sàng cho chuyến khám phá tiếp theo.'
+                    : 'Every room at SpiceHome is designed to make you feel at home, neither too lavish nor too bare. It is just right for you to relax and be ready for the next adventure.'}
                 </p>
               </div>
             </AnimateOnScroll>
@@ -159,11 +159,11 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
             {[
               {
-                vi: { h: 'Chân thật', p: 'Không hứa hẹn vượt thực tế. Những gì bạn thấy chính là những gì bạn nhận được.' },
+                vi: { h: 'Chân thật', p: 'Không hứa quá thực tế. Bạn thấy sao thì nhận đúng vậy.' },
                 en: { h: 'Authentic', p: 'No over-promising. What you see is exactly what you get.' },
               },
               {
-                vi: { h: 'Tận tâm', p: 'Mọi yêu cầu đều được phản hồi nhanh chóng. Sự hài lòng của bạn là ưu tiên số 1.' },
+                vi: { h: 'Tận tâm', p: 'Chúng tôi phản hồi nhanh mọi yêu cầu. Sự hài lòng của bạn là ưu tiên số 1.' },
                 en: { h: 'Attentive', p: 'Every request gets a quick response. Your satisfaction is priority number one.' },
               },
               {

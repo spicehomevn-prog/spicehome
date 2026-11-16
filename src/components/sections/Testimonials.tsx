@@ -56,6 +56,7 @@ const labelStyle: React.CSSProperties = {
 }
 
 function ReviewCard({ review }: { review: Review }) {
+  const { lang } = useLang()
   const [vi, setVi] = useState(false)
   const meta = [review.country, review.date].filter(Boolean).join(' · ')
   const canTranslate = Boolean(review.textVi)
@@ -71,7 +72,7 @@ function ReviewCard({ review }: { review: Review }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <Stars rating={review.rating} />
-        <span style={{ ...labelStyle, color: 'var(--accent)' }}>Room {review.room}</span>
+        <span style={{ ...labelStyle, color: 'var(--accent)' }}>{lang === 'vi' ? 'Phòng' : 'Room'} {review.room}</span>
       </div>
 
       <blockquote
@@ -96,7 +97,7 @@ function ReviewCard({ review }: { review: Review }) {
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
             <path d="M5 8l6 6" /><path d="M4 14l6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="M22 22l-5-10-5 10" /><path d="M14 18h6" />
           </svg>
-          {vi ? 'Xem bản gốc' : 'Dịch sang Tiếng Việt'}
+          {vi ? 'Xem bản gốc' : 'Dịch sang tiếng Việt'}
         </button>
       )}
 
@@ -114,7 +115,7 @@ function ReviewCard({ review }: { review: Review }) {
           style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
         >
           <svg width="11" height="11" viewBox="0 0 24 24" fill="var(--accent)" style={{ display: 'block' }}><circle cx="12" cy="12" r="5" /></svg>
-          <span style={{ ...labelStyle, color: 'var(--text-muted)' }}>Verified review on Airbnb</span>
+          <span style={{ ...labelStyle, color: 'var(--text-muted)' }}>{lang === 'vi' ? 'Đánh giá đã xác minh trên Airbnb' : 'Verified review on Airbnb'}</span>
         </a>
       </figcaption>
     </figure>
@@ -136,8 +137,8 @@ export default function Testimonials({
   const resolvedEyebrow = eyebrow ?? (lang === 'vi' ? 'Câu chuyện của khách' : 'Guest Stories')
   const seeAllLabel = lang === 'vi' ? 'Xem tất cả đánh giá trên Airbnb' : 'See all reviews on Airbnb'
   const subLabel = lang === 'vi'
-    ? 'Mỗi đánh giá dưới đây là lời thật từ khách đã ở tại SpiceHome — thu thập từ các listing Airbnb của chúng tôi.'
-    : 'Every word below is a real review left on our Airbnb listings — gathered from guests across our rooms.'
+    ? 'Mỗi đánh giá dưới đây là lời thật của khách đã ở SpiceHome, lấy từ các trang Airbnb của chúng tôi.'
+    : 'Every review below is real, left by guests on our Airbnb listings.'
 
   return (
     <section id="reviews" aria-label={resolvedEyebrow}>

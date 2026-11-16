@@ -15,13 +15,13 @@ import Testimonials from '@/components/sections/Testimonials'
 const whyItems = [
   {
     icon: Home,
-    vi: { title: 'Không gian ấm cúng cảm giác như ở nhà', desc: 'Phòng riêng tư, sạch sẽ — ấm cúng như ngôi nhà của chính bạn.' },
-    en: { title: 'Home-like comfort', desc: 'Private, clean rooms — as warm and cosy as your own home.' },
+    vi: { title: 'Ấm cúng như ở nhà', desc: 'Phòng riêng tư, sạch sẽ, ấm cúng như nhà của bạn.' },
+    en: { title: 'Home-like comfort', desc: 'Private, clean rooms, as warm and cosy as your own home.' },
   },
   {
     icon: Coffee,
-    vi: { title: 'Vị trí đắc địa', desc: 'Ngay giữa Phú Nhuận — tiện đi lại, gần ăn uống, gần trung tâm.' },
-    en: { title: 'Prime location', desc: 'Right in Phú Nhuận — easy commute, great food nearby, close to the centre.' },
+    vi: { title: 'Vị trí thuận tiện', desc: 'Ngay giữa Phú Nhuận, tiện đi lại, gần chỗ ăn uống, gần trung tâm.' },
+    en: { title: 'Convenient location', desc: 'Right in Phú Nhuận, easy to get around, with good food nearby and the centre close by.' },
   },
   {
     icon: Map,
@@ -30,8 +30,8 @@ const whyItems = [
   },
   {
     icon: Star,
-    vi: { title: 'Trải nghiệm chân thật', desc: 'Không phải khách sạn — chúng tôi chia sẻ Sài Gòn với bạn như một người bạn địa phương.' },
-    en: { title: 'Authentic experience', desc: 'Not a hotel — we share our Saigon with you like a local friend would.' },
+    vi: { title: 'Trải nghiệm chân thật', desc: 'Chúng tôi không phải khách sạn, mà chia sẻ Sài Gòn với bạn như một người bạn địa phương.' },
+    en: { title: 'Authentic experience', desc: 'We are not a hotel. We share our Saigon with you the way a local friend would.' },
   },
 ]
 
@@ -49,11 +49,11 @@ export default function HomePage() {
           <SectionLabel>
             {lang === 'vi' ? 'Về SpiceHome' : 'About SpiceHome'}
           </SectionLabel>
-          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Không chỉ là nơi ở - còn là trải nghiệm cuộc sống địa phương giữa lòng Sài Gòn' : 'Not just a place to stay — a local living experience in the heart of Saigon'} />
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mb-6" text={lang === 'vi' ? 'Sống như người địa phương giữa lòng Sài Gòn' : 'Live like a local in the middle of Saigon'} />
           <p className="text-muted-text leading-relaxed text-base md:text-lg">
             {lang === 'vi'
-              ? 'SpiceHome không đơn thuần là nơi lưu trú. Chúng tôi muốn bạn cảm nhận Sài Gòn như một người dân địa phương — từ đường phố nhộn nhịp với chợ địa phương ban ngày đến con phố yên tĩnh vào ban đêm. Chúng tôi luôn sẵn sàng hỗ trợ giúp bạn khám phá thành phố này theo cách tốt nhất.'
-              : 'SpiceHome is more than a place to sleep. We want you to experience Saigon like a local — from the bustling streets and local markets by day to the quiet neighbourhood at night. We are always ready to help you discover this city the right way.'}
+              ? 'Ở SpiceHome, chúng tôi muốn bạn cảm nhận Sài Gòn như một người dân ở đây: ban ngày đường phố nhộn nhịp với chợ địa phương, ban đêm con phố lại yên tĩnh. Chúng tôi luôn sẵn sàng giúp bạn khám phá thành phố.'
+              : 'At SpiceHome we want you to experience Saigon like a local: busy streets and local markets by day, a quiet neighbourhood at night. We are always ready to help you explore the city.'}
           </p>
         </AnimateOnScroll>
       </section>
@@ -132,11 +132,11 @@ export default function HomePage() {
           <SectionLabel className="text-accent">
             {lang === 'vi' ? 'Khám phá xung quanh' : 'Explore the neighbourhood'}
           </SectionLabel>
-          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-white mb-6" text={lang === 'vi' ? 'Phú Nhuận — Sài Gòn nguyên bản' : 'Phú Nhuận — authentic Saigon'} />
+          <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-white mb-6" text={lang === 'vi' ? 'Phú Nhuận, Sài Gòn nguyên bản' : 'Phú Nhuận, authentic Saigon'} />
           <p className="text-white/70 leading-relaxed mb-10">
             {lang === 'vi'
-              ? 'Từ bát phở sáng sớm đến phố đi bộ về khuya — chúng tôi đã chuẩn bị sẵn hướng dẫn địa phương dành riêng cho bạn.'
-              : 'From an early morning bowl of phở to a late-night walking street — we\'ve put together a local guide just for you.'}
+              ? 'Từ tô phở sáng sớm đến phố đi bộ về khuya, chúng tôi đã soạn sẵn một bản hướng dẫn địa phương dành riêng cho bạn.'
+              : 'From an early morning bowl of phở to a late-night walking street, we\'ve put together a local guide just for you.'}
           </p>
           <Link
             href="/local-guide"
@@ -153,8 +153,8 @@ export default function HomePage() {
           <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-white mb-4" text={lang === 'vi' ? 'Sẵn sàng đặt phòng?' : 'Ready to book?'} />
           <p className="text-white/80 mb-8 leading-relaxed">
             {lang === 'vi'
-              ? 'Đặt phòng qua Airbnb — nhanh chóng, an toàn và được đảm bảo bởi Airbnb Guest Protection.'
-              : 'Book through Airbnb — fast, secure and covered by Airbnb Guest Protection.'}
+              ? 'Đặt phòng qua Airbnb nhanh, an toàn và được Airbnb Guest Protection bảo vệ.'
+              : 'Booking through Airbnb is fast and secure, and covered by Airbnb Guest Protection.'}
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
             <a

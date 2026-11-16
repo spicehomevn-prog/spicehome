@@ -20,8 +20,8 @@ export function Footer() {
           </p>
           <p className="text-white/50 text-sm leading-relaxed">
             {lang === 'vi'
-              ? 'Homestay ấm cúng, chân thật ngay giữa lòng Phú Nhuận — Sài Gòn.'
-              : 'A warm, authentic homestay in the heart of Phú Nhuận, Saigon.'}
+              ? 'Homestay ấm cúng, chân thật giữa lòng Phú Nhuận, Sài Gòn.'
+              : 'A warm, authentic homestay in Phú Nhuận, Saigon.'}
           </p>
         </div>
 
@@ -94,7 +94,7 @@ export function Footer() {
           </p>
           <p className="text-sm text-white/60 mb-4 leading-relaxed">
             {lang === 'vi'
-              ? 'Đặt phòng nhanh chóng tiện lợi và an toàn'
+              ? 'Đặt phòng nhanh, tiện và an toàn.'
               : 'Book quickly, conveniently and safely.'}
           </p>
           <a

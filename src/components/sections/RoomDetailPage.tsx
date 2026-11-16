@@ -15,7 +15,7 @@ import { smallSrc } from '@/lib/img'
 
 const NOTES = [
   { vi: 'Nhận phòng từ 14:00 · Trả phòng trước 11:00', en: 'Check-in from 2:00 PM · Check-out by 11:00 AM' },
-  { vi: 'Nhắn tin trước cho host để được hỗ trợ nhận phòng thuận tiện nhất', en: 'Message your host ahead of time for the smoothest check-in' },
+  { vi: 'Nhắn trước cho host để việc nhận phòng thuận tiện hơn', en: 'Message your host ahead of time for the smoothest check-in' },
   { vi: 'Không hút thuốc trong phòng · Giữ yên lặng sau 22:00', en: 'No smoking indoors · Quiet hours after 10:00 PM' },
   { vi: 'Mang theo CCCD/hộ chiếu để đăng ký lưu trú', en: 'Bring your ID/passport for stay registration' },
 ]
@@ -122,7 +122,7 @@ export function RoomDetailPage({ room }: Props) {
         <div className="max-w-6xl mx-auto px-6">
           <AnimateOnScroll className="mb-10">
             <SectionLabel>{lang === 'vi' ? 'Không gian' : 'The Space'}</SectionLabel>
-            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mt-3" text={lang === 'vi' ? 'Mỗi góc một câu chuyện' : 'Every corner tells a story'} />
+            <AnimatedHeading as="h2" className="font-playfair text-3xl md:text-4xl text-primary-text mt-3" text={lang === 'vi' ? 'Hình ảnh phòng' : 'Photos of the room'} />
           </AnimateOnScroll>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3 mb-8">
@@ -249,8 +249,8 @@ export function RoomDetailPage({ room }: Props) {
           <AnimatedHeading as="h2" className="font-playfair text-2xl md:text-3xl text-white mb-4" text={lang === 'vi' ? `Đặt ${roomLabel} ngay` : `Book ${roomLabel}`} />
           <p className="text-white/85 mb-8 text-sm leading-relaxed max-w-xl mx-auto">
             {lang === 'vi'
-              ? 'Đặt qua Airbnb — nhanh chóng, an toàn và được bảo vệ bởi Airbnb Guest Protection.'
-              : 'Book through Airbnb — fast, secure and covered by Airbnb Guest Protection.'}
+              ? 'Đặt qua Airbnb nhanh, an toàn và được Airbnb Guest Protection bảo vệ.'
+              : 'Booking through Airbnb is fast and secure, and covered by Airbnb Guest Protection.'}
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
             <a

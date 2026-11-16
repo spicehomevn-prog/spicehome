@@ -21,8 +21,8 @@ export default function RoomsPage() {
         <AnimatedHeading as="h1" className="font-playfair italic text-white text-4xl md:text-5xl" text={lang === 'vi' ? 'Phòng của chúng tôi' : 'Our Rooms'} />
         <p className="text-white/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
           {lang === 'vi'
-            ? 'Mỗi phòng có phong cách riêng, đầy đủ tiện nghi và ấm cúng.'
-            : '8 rooms across 2 floors — each with its own character, full amenities, and private bathroom.'}
+            ? '9 phòng ở 2 căn nhà. Mỗi phòng có phong cách riêng, đầy đủ tiện nghi và ấm cúng.'
+            : '9 rooms across 2 houses, each with its own character, full amenities and a private bathroom.'}
         </p>
       </div>
 
@@ -76,8 +76,8 @@ export default function RoomsPage() {
         <AnimatedHeading as="h2" className="font-playfair text-2xl md:text-3xl text-white mb-4" text={lang === 'vi' ? 'Tìm được phòng ưng ý?' : 'Found the perfect room?'} />
         <p className="text-white/80 mb-7 text-sm">
           {lang === 'vi'
-            ? 'Đặt ngay trực tiếp với chúng tôi hoặc qua Airbnb'
-            : 'Book now via Airbnb — instant confirmation, secure payment.'}
+            ? 'Đặt trực tiếp với chúng tôi hoặc qua Airbnb.'
+            : 'Book via Airbnb for instant confirmation and secure payment.'}
         </p>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
           <a
