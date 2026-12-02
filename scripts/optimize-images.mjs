@@ -1,6 +1,7 @@
 // Shrinks the photos in public/images so the site loads fast on phones.
 //
 //   node scripts/optimize-images.mjs            (run from spicehome/)
+//   node scripts/optimize-images.mjs rooms/room-101   (only that folder or file prefix)
 //
 // - The untouched original of every photo is kept in spicehome/originals/ (git-ignored).
 //   The script always reads from that copy, so it is safe to run again: drop a new photo
@@ -21,6 +22,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = path.join(root, 'public', 'images')
 const BACKUP = path.join(root, 'originals')
 
+const only = process.argv[2] // optional prefix inside public/images, e.g. rooms/room-101
 const FULL_EDGE = 2000
 const SMALL_EDGE = 900
 const mb = n => (n / 1024 / 1024).toFixed(1) + ' MB'
@@ -44,6 +46,7 @@ for await (const file of walk(SRC)) {
   const rel = path.relative(SRC, file)
   const ext = path.extname(file).toLowerCase()
   if (!['.jpg', '.jpeg', '.png'].includes(ext)) continue
+  if (only && !rel.split(path.sep).join('/').startsWith(only)) continue
   if (/-sm\.jpg$/i.test(file)) continue
 
   // 1. Back up the original once, then always work from the backup.
